@@ -14,3 +14,25 @@ Public site: https://deepcurrentaiofficial-coder.github.io/creator-services-stud
 - No personal WhatsApp number on the page; no AURVELA mention (private proof only).
 - Reels delivered silent; client adds a trending song in-app. 2–3 days after
   completed intake + deposit. No views/followers/sales guarantees.
+
+## Sample proof (no fake social proof)
+- Interactive animated sample reel mock (Salon / Realtor / Creator), clearly
+  labelled a sample — not a client reel, no testimonials/counts/earnings.
+- Before/after sample hooks and a fictional sample 5-point audit preview.
+- Trust timeline showing every stop point: free audit -> written scope ->
+  "I agree" -> 50% deposit -> delivery -> balance.
+- Deep link: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/#sample
+
+## og.jpg swap (pending binary upload)
+Ready file: `og.jpg` beside this README locally (1200x630 JPEG, prices
+$99/$179 verified visually). It is NOT in the repo yet: the GitHub snapshot
+push only carries UTF-8 text, so `og:image`/`twitter:image` still point at
+`og.svg`, which Facebook/X may not render. Exact swap once someone can push
+binary: (1) add `og.jpg` to the repo root (GitHub web UI: Add file > Upload
+files, or a normal git push); (2) in index.html change og:image,
+og:image:secure_url, image_src and twitter:image from `.../og.svg` to
+`.../og.jpg`, og:image:type to `image/jpeg`, and the in-page banner
+`<img src="og.svg">` to `og.jpg`; (3) verify
+https://deepcurrentaiofficial-coder.github.io/creator-services-studio/og.jpg
+returns 200 image/jpeg, then rescrape in Facebook Sharing Debugger / X card
+validator. Until then og.svg stays as the fallback.
