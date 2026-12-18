@@ -70,9 +70,9 @@ h1 em{font-style:normal;color:var(--velvet2)}
 .price-chip div span{font-size:.82rem;color:var(--muted);font-weight:600}
 
 /* phone reels */
-.phones{display:flex;gap:16px;justify-content:center;align-items:flex-end}
-.phone{position:relative;width:31%;max-width:210px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:6px solid #1a0a10;box-shadow:var(--shadow);background:#1a0a10;flex:none}
-.phone:nth-child(2){transform:translateY(-26px);width:36%;max-width:240px}
+.phones{display:flex;gap:16px;justify-content:center;align-items:flex-end;max-width:100%}
+.phone{position:relative;flex:1 1 0;min-width:0;max-width:210px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;border:6px solid #1a0a10;box-shadow:var(--shadow);background:#1a0a10}
+.phone:nth-child(2){transform:translateY(-26px);flex:1.16 1 0;max-width:240px}
 .phone img{width:100%;height:100%;object-fit:cover;display:block}
 .phone .hook{position:absolute;left:10px;right:10px;bottom:14px;color:#fff;font-weight:800;font-size:.82rem;line-height:1.3;text-shadow:0 2px 14px rgba(0,0,0,.75);text-align:center}
 .phone .tag{position:absolute;top:10px;left:10px;background:rgba(18,6,11,.72);color:#f3dfae;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:999px}
@@ -177,13 +177,60 @@ details p{color:var(--muted);margin:0 0 20px;max-width:46rem}
 footer{border-top:1px solid var(--line);padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .foot{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.92rem}
 .foot a{font-weight:800;color:var(--ink);padding:10px 0;display:inline-block}
+
+/* anchor targets clear the sticky nav instead of sliding under it */
+section[id],header[id]{scroll-margin-top:88px}
+/* long words (brand name, email) wrap instead of running over neighbours */
+.brand{min-width:0}
+.brand b,.preview .small,.foot a,.preview pre{overflow-wrap:anywhere}
+.eyebrow{max-width:100%}
+img{max-width:100%}
+.field input,.field select,.field textarea{font-size:16px}
+
+/* phone widths: nothing overlaps, nothing runs off the edge */
+@media(max-width:640px){
+  html,body{overflow-x:clip}
+  .wrap{padding:0 16px}
+  .nav-in{gap:10px;padding-top:10px;padding-bottom:10px}
+  .brand b{font-size:.86rem;letter-spacing:.01em;line-height:1.2}
+  .brand span{font-size:.62rem;letter-spacing:.18em}
+  .nav-links{flex:none}
+  .nav-links .btn{padding:10px 14px;min-height:44px;font-size:.88rem;white-space:nowrap}
+  section{padding:52px 0}
+  .hero-grid{gap:34px;padding-top:36px;padding-bottom:44px}
+  .eyebrow{letter-spacing:.16em;font-size:.68rem}
+  h1{font-size:clamp(2.25rem,11vw,2.9rem)}
+  .lede{font-size:1.05rem}
+  .hero-cta .btn{flex:1 1 100%;text-align:center}
+  .price-chip{gap:16px 22px}
+  .phones{gap:10px;margin-top:18px}
+  .phone{border-width:4px;border-radius:20px}
+  .phone:nth-child(2){transform:translateY(-18px)}
+  .phone .hook{font-size:.64rem;left:6px;right:6px;bottom:10px}
+  .phone .tag{top:7px;left:7px;font-size:.54rem;padding:4px 6px}
+  .pack{padding:24px 20px}
+  .pack .badge{position:static;align-self:flex-start;margin-bottom:14px}
+  .pack .price{font-size:2.9rem}
+  .form,.preview{padding:22px 18px}
+  .preview pre{max-height:300px}
+  .final{padding:60px 0}
+  .final .eyebrow{justify-content:center;text-align:center}
+  .final .eyebrow::before{display:none}
+}
+@media(max-width:380px){
+  .brand b{font-size:.8rem}
+  .nav-links .btn{padding:9px 12px;font-size:.84rem}
+  .phones{gap:8px}
+  .phone .hook{font-size:.58rem}
+  .strip-in{font-size:.86rem;gap:8px 18px}
+}
 </style>
 </head>
 <body>
 
 <nav aria-label="Main">
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><b>VelvetPulseEntertainment</b><span>Creator Services</span></a>
+    <a class="brand" href="#top"><b>VelvetPulse<wbr>Entertainment</b><span>Creator Services</span></a>
     <div class="nav-links">
       <a href="#packs">Packs</a><a href="#process">Process</a><a href="#faq">FAQ</a>
       <a class="btn gold" href="#start">Start a pack</a>
