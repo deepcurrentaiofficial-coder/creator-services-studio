@@ -124,6 +124,15 @@ section{padding:72px 0}
 .pack li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
 .pack .btn{margin-top:auto;width:100%}
 .pack.selected{outline:3px solid var(--gold);outline-offset:3px}
+.audit-banner{margin-top:22px;border:1px solid rgba(217,178,108,.55);border-radius:26px;padding:28px 32px;background:linear-gradient(160deg,#fff8ec,#f7ead2);display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:center}
+.audit-banner h3{font-size:1.45rem;margin:0 0 8px}
+.audit-banner p{color:var(--muted);margin:0 0 12px}
+.audit-points{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.audit-points li{border:1px solid #d8c294;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.88rem;background:#fffdf7}
+.audit-cta{text-align:center}
+.audit-cta .price{font-family:Marcellus,serif;font-size:2.6rem;line-height:1}
+.audit-cta p{margin:6px 0 16px}
+@media(max-width:760px){.audit-banner{grid-template-columns:1fr;padding:24px 20px}}
 .deposit{margin-top:16px;font-size:.92rem;color:var(--muted);text-align:center}
 .pack.featured .deposit{color:#e8cfc0}
 @media(max-width:760px){.pack-grid{grid-template-columns:1fr}}
@@ -267,7 +276,7 @@ img{max-width:100%}
   <div class="wrap nav-in">
     <a class="brand" href="#top"><b>VelvetPulse<wbr>Entertainment</b><span>Creator Services</span></a>
     <div class="nav-links">
-      <a href="#audit">Free audit</a><a href="#packs">Packs</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+      <a href="#audit">Free audit</a><a href="#packs">Packs</a><a href="#audit">Free audit</a><a href="#process">Process</a><a href="#faq">FAQ</a>
       <a class="btn gold" href="#start">Start a pack</a>
     </div>
   </div>
@@ -283,7 +292,7 @@ img{max-width:100%}
         <a class="btn" href="#start">Start with 7 reels — $99</a>
         <a class="btn ghost" href="#packs">See both packs</a>
       </div>
-      <p class="hero-note"><b>Style proof available on request.</b> Choose email or phone/text for your written scope, agree it, then a 50% deposit starts production. No public checkout, no pressure.</p>
+      <p class="hero-note"><b>Not sure yet? Start with a free written 5-point profile audit — no obligation.</b> Style proof available on request. Choose email or phone/text for your written scope, agree it, then a 50% deposit starts production. No public checkout, no pressure.</p>
       <div class="price-chip" aria-label="Key facts">
         <div><b>$99</b><span>7 reels · starter pack</span></div>
         <div><b>$179</b><span>14 reels · two weeks of posts</span></div>
@@ -410,6 +419,19 @@ img{max-width:100%}
         <p class="deposit">$89.50 deposit to start · $89.50 on delivery</p>
       </article>
     </div>
+    <div class="audit-banner" id="audit">
+        <div>
+          <span class="eyebrow">Start free</span>
+          <h3>Free written 5-point profile audit — $0, no obligation.</h3>
+          <p>Send your Instagram or Facebook handle and we will write up five specific fixes for your page, so you can see whether a reel pack would actually help before you spend a dollar. No password needed, ever — just your public handle.</p>
+          <ul class="audit-points"><li>Bio</li><li>Hook</li><li>Posting cadence</li><li>In-app song step</li><li>Call to action</li></ul>
+        </div>
+        <div class="audit-cta">
+          <div class="price">$0</div>
+          <p>Written audit first.<br>Pack only if it is useful.</p>
+          <button class="btn gold" type="button" data-pack="audit">Get my free audit</button>
+        </div>
+      </div>
     <p class="trust-line">No payment on this page. Scope agreed in writing first, style proof on request, then a 50% deposit starts production.</p>
   </div>
 </section>
@@ -454,14 +476,15 @@ img{max-width:100%}
     <div class="sec-head">
       <span class="eyebrow">Start here</span>
       <h2 id="start-h">Build your intake in two minutes.</h2>
-      <p>Only your pack and business name are needed to start — everything else is optional. Choose how we send your written scope — email or phone/text DM. One tap opens your email app with the brief filled in; no payment yet.</p>
+      <p>Only your choice above and business name are needed to start — for the free audit, your handle is the key detail. — everything else is optional. Choose how we send your written scope — email or phone/text DM. One tap opens your email app with the brief filled in; no payment yet.</p>
     </div>
     <div class="intake">
       <form class="form" id="intake-form" autocomplete="off">
         <div class="field">
-          <label for="f-pack">Pack</label>
+          <label for="f-pack">What do you want?</label>
           <select id="f-pack">
-            <option value="starter">Starter — 7 reels · $99</option>
+            <option value="audit">Free 5-point profile audit · $0</option>
+            <option value="starter" selected>Starter — 7 reels · $99</option>
             <option value="momentum">Momentum — 14 reels · $179</option>
           </select>
         </div>
@@ -520,6 +543,7 @@ img{max-width:100%}
       <span class="eyebrow">Questions</span>
       <h2 id="faq-h">Straight answers before you spend a dollar.</h2>
     </div>
+    <details><summary>What is the free 5-point audit?</summary><p>A short written review of your public Instagram or Facebook profile covering your bio, hook, posting cadence, in-app song step, and call to action. It costs $0, needs no password, and carries no obligation to buy a pack — it is how you check the fit before spending anything. Choose “Free 5-point profile audit” in the intake builder above and include your handle.</p></details>
     <details><summary>Why are the reels silent?</summary><p>On purpose. Trending songs are licensed by Instagram and Facebook inside their own apps — if music were baked into the file, your post could be muted or taken down. You add the song in-app in about 30 seconds using the included checklist, and the reel rides the trend legally.</p></details>
     <details><summary>Is the footage really mine to post?</summary><p>Reels are cut from licensed real footage, and the exact usage scope for your pack is confirmed in writing by email or text before any deposit. One honest rule: stock scenes are atmosphere, not your premises — we’ll never caption a skyline as if it were your shop floor, and you shouldn’t either.</p></details>
     <details><summary>Can I see the style first?</summary><p>Yes — style proof is available on request. Email us and ask; we’d rather show real examples privately than plaster this page with numbers we can’t stand behind.</p></details>
@@ -573,6 +597,7 @@ img{max-width:100%}
 <script>
 (function(){
   var packs={
+    audit:{label:"Free 5-point profile audit",total:0,deposit:"$0"},
     starter:{label:"Starter — 7 reels",total:99,deposit:"$49.50"},
     momentum:{label:"Momentum — 14 reels",total:179,deposit:"$89.50"}
   };
@@ -603,9 +628,9 @@ img{max-width:100%}
     return [
       "Hi VelvetPulseEntertainment Creator Services,",
       "",
-      "I'd like to start a reel pack. Here is my intake:",
+      el.pack.value==="audit"?"I'd like the free written 5-point profile audit. Here are my details:":"I'd like to start a reel pack. Here is my intake:",
       "",
-      "Pack: "+p.label+" — $"+p.total+" total ("+p.deposit+" deposit to start, balance on delivery)",
+      el.pack.value==="audit"?"Choice: "+p.label+" — $0, no obligation":"Pack: "+p.label+" — $"+p.total+" total ("+p.deposit+" deposit to start, balance on delivery)",
       "Business / page name: "+val("business","—"),
       "Niche: "+val("niche","—"),
       "City: "+val("city","—"),
@@ -620,7 +645,7 @@ img{max-width:100%}
       "My phone (optional): "+val("phone","—"),
       "Texting consent (scope/order only, no spam): "+(consent.checked?"Yes":"No — use email"),
       "",
-      "Please send style proof and my written scope by my chosen channel above (email fallback if texting fails or I did not consent), and confirm turnaround and payment details. I understand no deposit is due until I agree to the written scope, then 50% starts production. I understand reels are delivered silent and I add a trending song in-app, and that delivery is 2–3 days after intake and deposit with 1 revision round.",
+      el.pack.value==="audit"?"Please send my free written 5-point audit (bio, hook, posting cadence, in-app song step, call to action) by my chosen channel above. I understand it is $0 with no obligation to buy a pack, and you will never ask for my password.":"Please send style proof and my written scope by my chosen channel above (email fallback if texting fails or I did not consent), and confirm turnaround and payment details. I understand no deposit is due until I agree to the written scope, then 50% starts production. I understand reels are delivered silent and I add a trending song in-app, and that delivery is 2–3 days after intake and deposit.",
       "",
       "Thank you!"
     ].join("\n");
@@ -629,9 +654,9 @@ img{max-width:100%}
     var p=packs[el.pack.value];
     var text=brief();
     preview.textContent=text;
-    sum.textContent=p.label+" · $"+p.total+" total · "+p.deposit+" deposit to start";
+    sum.textContent=el.pack.value==="audit"?p.label+" · $0 · no obligation":p.label+" · $"+p.total+" total · "+p.deposit+" deposit to start";
     var href="mailto:deepcurrentaiofficial@gmail.com?subject="+
-      encodeURIComponent("Reel pack intake — "+p.label+" ($"+p.total+")")+
+      encodeURIComponent(el.pack.value==="audit"?"Free 5-point profile audit request":"Reel pack intake — "+p.label+" ($"+p.total+")")+
       "&body="+encodeURIComponent(text);
     mailto.href=href; if(mailto2)mailto2.href=href;
     document.getElementById("pack-starter").classList.toggle("selected",el.pack.value==="starter");
