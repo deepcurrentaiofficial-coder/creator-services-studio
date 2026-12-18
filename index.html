@@ -292,6 +292,11 @@ img{max-width:100%}
 .consent input{width:22px;height:22px;min-height:22px;flex:none;margin-top:2px;accent-color:#d9b26c}
 .field .hint{color:#e8cfc0;font-size:.86rem;margin:6px 0 0}
 .form-error{min-height:1.4em;color:#ffd9a8;font-weight:800;text-align:center;margin:10px 0 0}
+.skip-link{position:absolute;left:16px;top:-64px;z-index:60;background:var(--velvet);color:var(--on-velvet);font-weight:800;padding:12px 18px;border-radius:999px;transition:top .18s ease}
+.skip-link:focus{top:12px}
+[hidden]{display:none!important}
+.form-cta .copy-alt{width:100%;margin-top:10px;background:transparent;color:var(--on-velvet);border-color:rgba(217,178,108,.6);box-shadow:none}
+.copy-msg-2{min-height:1.4em;text-align:center;font-weight:700;color:#ffd9a8;margin:8px 0 0}
 .contact-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
 .contact-row button{border:1px solid #d8c294;background:transparent;color:#2b0a14;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}
 
@@ -358,6 +363,7 @@ img{max-width:100%}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#start">Skip to the free audit / intake</a>
 
 <nav aria-label="Main">
   <div class="wrap nav-in">
@@ -369,6 +375,7 @@ img{max-width:100%}
   </div>
 </nav>
 
+<main id="main">
 <header class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
@@ -639,6 +646,7 @@ img{max-width:100%}
             <option value="starter" selected>Starter — 7 reels · $99</option>
             <option value="momentum">Momentum — 14 reels · $179</option>
           </select>
+          <p class="hint" id="form-mode-note" aria-live="polite"></p>
         </div>
         <div class="field-row">
           <div class="field"><label for="f-business">Business / page name</label><input id="f-business" type="text" autocomplete="organization" enterkeyhint="next" placeholder="e.g. Harbor &amp; Vine Salon"></div>
@@ -648,12 +656,14 @@ img{max-width:100%}
           <div class="field"><label for="f-city">City</label><input id="f-city" type="text" autocomplete="address-level2" enterkeyhint="next" placeholder="e.g. Fort Lauderdale, FL"></div>
           <div class="field"><label for="f-handle">Instagram / Facebook handle</label><input id="f-handle" type="text" autocapitalize="none" autocomplete="off" enterkeyhint="next" placeholder="@yourhandle"></div>
         </div>
+        <div id="pack-fields">
         <div class="field"><label for="f-services">3 services or themes to push</label><input id="f-services" type="text" placeholder="e.g. balayage, bridal parties, new-client offer"></div>
         <div class="field-row">
           <div class="field"><label for="f-colors">Brand colours</label><input id="f-colors" type="text" placeholder="e.g. black &amp; gold"></div>
           <div class="field"><label for="f-deadline">Deadline (if any)</label><input id="f-deadline" type="text" placeholder="e.g. post starting Monday"></div>
         </div>
         <div class="field"><label for="f-avoid">Words or topics to avoid</label><input id="f-avoid" type="text" placeholder="Anything off-limits for hooks or captions"></div>
+        </div>
         <div class="field"><label for="f-notes">Anything else</label><textarea id="f-notes" placeholder="Logo file ready to send? A page whose style you like? Tell us here."></textarea></div>
         <div class="field">
           <label>How should we send your written scope?</label>
@@ -666,13 +676,15 @@ img{max-width:100%}
           <div class="field"><label for="f-email">Your email (scope / fallback)</label><input id="f-email" type="email" autocomplete="email" enterkeyhint="next" placeholder="you@example.com"><p class="hint">Recommended even if you choose text, so email can be the fallback.</p></div>
           <div class="field"><label for="f-phone">Your phone (optional)</label><input id="f-phone" type="tel" autocomplete="tel" enterkeyhint="next" placeholder="Only if you choose Phone/Text DM"></div>
         </div>
-        <div class="field">
+        <div class="field" id="consent-wrap" hidden>
           <label class="consent"><input type="checkbox" id="f-text-consent"><span>Text me about my scope and order only. No spam, no marketing blasts. Message/data rates may apply; reply STOP to opt out. If texting fails or I do not consent, use email instead.</span></label>
         </div>
         <p class="form-error" id="form-error" role="alert"></p>
         <div class="form-cta">
           <a class="btn gold" id="mailto-btn-2" href="#">Email this brief — no payment yet</a>
-          <p>Opens your email app to send us this brief. Nothing is charged or stored on this page. Your scope comes back by your chosen channel.</p>
+          <button class="btn copy-alt" type="button" id="copy-btn-2">Copy the brief instead</button>
+          <p class="copy-msg-2" id="copy-msg-2" role="status"></p>
+          <p>Opens your email app to send us this brief. Inside the Instagram or Facebook app and that button does nothing? Copy the brief and paste it into an email to <b>deepcurrentaiofficial@gmail.com</b>. Nothing is charged or stored on this page. Your scope comes back by your chosen channel.</p>
         </div>
       </form>
       <aside class="preview">
@@ -734,6 +746,7 @@ img{max-width:100%}
   </div>
 </section>
 
+</main>
 <footer>
   <div class="wrap foot">
     <div><b style="color:var(--ink)">VelvetPulseEntertainment</b> · Creator Services<br>Ready-to-post vertical montage reels for businesses &amp; creators.</div>
@@ -743,7 +756,7 @@ img{max-width:100%}
 
 <div class="mobile-bar" id="mobile-bar">
   <div class="mb-price"><b>7 reels $99 · 14 for $179</b>Free audit · scope first</div>
-  <a class="btn gold" href="?pack=audit#start">Free audit</a>
+  <a class="btn gold" href="?pack=audit#start" data-pack-link="audit">Free audit</a>
 </div>
 
 <script>
@@ -775,8 +788,7 @@ img{max-width:100%}
       if(!val("phone","")){msg="Add your phone number for Phone/Text DM, or choose Email instead.";focusEl=el.phone;}
       else if(!consent.checked){msg="Tick the texting consent box for Phone/Text DM, or choose Email instead — email is the fallback.";focusEl=consent;}
     }
-    if(!msg&&forCopy&&!val("email","")&&!val("phone","")){msg="Add your email (or phone) before copying, so we can reply to the brief.";focusEl=el.email;}
-    if(show){formError.textContent=msg;if(msg&&focusEl)setTimeout(function(){focusEl.focus({preventScroll:false});},50);}
+    if(show){formError.textContent=msg;ids.forEach(function(id){el[id].removeAttribute("aria-invalid");});consent.removeAttribute("aria-invalid");if(msg&&focusEl){focusEl.setAttribute("aria-invalid","true");setTimeout(function(){focusEl.focus({preventScroll:false});},50);}}
     return !msg;
   }
   function brief(){
@@ -815,12 +827,18 @@ img{max-width:100%}
       encodeURIComponent(el.pack.value==="audit"?"Free 5-point profile audit request":"Reel pack intake — "+p.label+" ($"+p.total+")")+
       "&body="+encodeURIComponent(text);
     mailto.href=href; if(mailto2)mailto2.href=href;
+    var audit=el.pack.value==="audit";
+    document.getElementById("pack-fields").hidden=audit;
+    document.getElementById("consent-wrap").hidden=delivery()!=="Phone/Text DM";
+    document.getElementById("form-mode-note").textContent=audit?"Free audit: just your handle or page name, plus how to reach you. Pack-only details are hidden — nothing else is needed.":"Pack intake: your business/page name or handle is the only must-have. Everything else is optional, but it makes the first scope sharper.";
+    if(mailto2)mailto2.textContent=audit?"Email my free audit request — $0":"Email this brief — no payment yet";
+    mailto.textContent=audit?"Open my email app — free audit":"Open my email app with this brief";
     document.getElementById("pack-starter").classList.toggle("selected",el.pack.value==="starter");
     document.getElementById("pack-momentum").classList.toggle("selected",el.pack.value==="momentum");
   }
   ids.forEach(function(id){el[id].addEventListener("input",render);el[id].addEventListener("change",render);});
-  document.querySelectorAll('input[name="scope-delivery"]').forEach(function(r){r.addEventListener("change",function(){validate(true);render();});});
-  consent.addEventListener("change",function(){validate(true);render();});
+  document.querySelectorAll('input[name="scope-delivery"]').forEach(function(r){r.addEventListener("change",function(){if(validate(false))formError.textContent="";render();});});
+  consent.addEventListener("change",function(){if(validate(false))formError.textContent="";render();});
   [mailto,mailto2].forEach(function(a){if(a)a.addEventListener("click",function(e){if(!validate(true)){e.preventDefault();}});});
   document.querySelectorAll("[data-pack]").forEach(function(btn){
     btn.addEventListener("click",function(){
@@ -831,11 +849,12 @@ img{max-width:100%}
     });
   });
   var copyBtn=document.getElementById("copy-btn"),copyMsg=document.getElementById("copy-msg");
-  copyBtn.addEventListener("click",function(){
-    if(!validate(true,true)){copyMsg.textContent="Add the missing detail above first — then copy.";return;}
+  var copyBtn2=document.getElementById("copy-btn-2"),copyMsg2=document.getElementById("copy-msg-2");
+  function copyBrief(msgEl){
+    if(!validate(true,true)){msgEl.textContent="Add the missing detail above first — then copy.";return;}
     var text=brief();
-    function done(){copyMsg.textContent="Copied — paste it into any email to deepcurrentaiofficial@gmail.com";}
-    function fail(){copyMsg.textContent="Copy didn’t work here — use the email button above instead.";}
+    function done(){msgEl.textContent="Copied — paste it into any email to deepcurrentaiofficial@gmail.com and send. That is the whole request; no payment yet.";}
+    function fail(){msgEl.textContent="Copy didn’t work here — use the email button above instead.";}
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done,fail);
     }else{
@@ -843,7 +862,9 @@ img{max-width:100%}
       ta.select();try{document.execCommand("copy");done();}catch(e){fail();}
       document.body.removeChild(ta);
     }
-  });
+  }
+  copyBtn.addEventListener("click",function(){copyBrief(copyMsg);});
+  if(copyBtn2)copyBtn2.addEventListener("click",function(){copyBrief(copyMsg2);});
   function copyText(text,msg){
     function done(){copyMsg.textContent=msg;}
     function fail(){copyMsg.textContent="Copy didn’t work here — the email is deepcurrentaiofficial@gmail.com";}
@@ -851,7 +872,17 @@ img{max-width:100%}
     else{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){fail();}document.body.removeChild(ta);}
   }
   ["copy-contact-btn","copy-contact-btn-2"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){copyText("deepcurrentaiofficial@gmail.com","Copied our email — deepcurrentaiofficial@gmail.com");});});
-  document.getElementById("intake-form").addEventListener("submit",function(e){e.preventDefault();});
+  document.getElementById("intake-form").addEventListener("submit",function(e){e.preventDefault();if(validate(true)&&mailto2)mailto2.click();});
+  ids.forEach(function(id){el[id].setAttribute("aria-describedby","form-error");});
+  document.querySelectorAll("[data-pack-link]").forEach(function(a){
+    a.addEventListener("click",function(e){
+      e.preventDefault();
+      el.pack.value=a.getAttribute("data-pack-link");
+      render();
+      document.getElementById("start").scrollIntoView({behavior:"smooth"});
+      if(window.history&&history.replaceState)history.replaceState(null,"","?pack="+el.pack.value+"#start");
+    });
+  });
   render();
   var bar=document.getElementById("mobile-bar"),start=document.getElementById("start");
   if(bar&&start&&"IntersectionObserver" in window){

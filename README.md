@@ -36,3 +36,13 @@ og:image:secure_url, image_src and twitter:image from `.../og.svg` to
 https://deepcurrentaiofficial-coder.github.io/creator-services-studio/og.jpg
 returns 200 image/jpeg, then rescrape in Facebook Sharing Debugger / X card
 validator. Until then og.svg stays as the fallback.
+
+## Intake friction pass (Dec 18)
+- Free-audit mode hides pack-only fields (services/colours/deadline/avoid);
+  texting-consent box only appears when Phone/Text DM is chosen.
+- Copy-brief button inside the form (not just the preview) for Instagram/
+  Facebook in-app browsers where mailto dead-ends; copy no longer demands an
+  email/phone in the brief (the sender address is the reply path).
+- Enter key validates + opens the email brief; choosing text no longer
+  instantly errors/focus-steals; mobile Free-audit bar switches in-page
+  instead of full reload. Skip link + main landmark added.
