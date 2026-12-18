@@ -10,8 +10,8 @@ Public site: https://deepcurrentaiofficial-coder.github.io/creator-services-stud
 
 ## Rules that do not move
 - 50% deposit only after the written scope is agreed by email or text; private
-  Stripe link sent privately at that point. No public checkout/Stripe link.
-- No personal WhatsApp number on the page; no AURVELA mention (private proof only).
+  private payment link sent privately at that point. No public checkout link.
+- No personal messaging number on the page; no private-proof brand mention.
 - Reels delivered silent; client adds a trending song in-app. 2–3 days after
   completed intake + deposit. No views/followers/sales guarantees.
 
@@ -46,3 +46,9 @@ validator. Until then og.svg stays as the fallback.
 - Enter key validates + opens the email brief; choosing text no longer
   instantly errors/focus-steals; mobile Free-audit bar switches in-page
   instead of full reload. Skip link + main landmark added.
+- Free-intent CTAs (hero, audit section, sample preview, final, skip link)
+  now preselect `?pack=audit#start` in-page instead of landing on the $99
+  Starter intake or a mailto that dead-ends in in-app browsers; audit
+  section primary is the intake (copy fallback inside), direct email and
+  copy-email are secondary with local feedback. Audit brief omits hidden
+  pack-only lines so the free request reads short.
