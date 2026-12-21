@@ -52,3 +52,13 @@ validator. Until then og.svg stays as the fallback.
   section primary is the intake (copy fallback inside), direct email and
   copy-email are secondary with local feedback. Audit brief omits hidden
   pack-only lines so the free request reads short.
+
+## Actual example reels (Dec 20)
+Five playable 9-second vertical example reels on the page (#examples):
+tattoo, auto detailing, salon/barber, real estate, contractor. Made for
+the page from licensed Pexels stock footage (IDs 6594056, 5095675,
+6872478, 6159207, 7697539, 7697130, 7578542, 7578540, 6474277,
+6473925) with original music baked in for preview pacing. Clearly
+labelled examples, not client work/results. Stored as .b64 text assets
+(snapshot push is UTF-8 only), lazy-decoded to blob on tap; posters
+load async. Source MP4/JPG beside the .b64 files locally.

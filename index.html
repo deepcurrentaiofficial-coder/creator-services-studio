@@ -360,6 +360,18 @@ img{max-width:100%}
   .mobile-bar .mb-price b{font-size:.95rem;white-space:nowrap}
   .mobile-bar .btn{padding:12px 14px;white-space:nowrap}
 }
+
+/* actual example reels */
+.examples-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.example-reel{margin:0;position:relative}
+.example-play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);min-height:48px;padding:12px 20px;border-radius:999px;border:1px solid rgba(243,223,174,.8);background:rgba(18,6,11,.78);color:#f3dfae;font-weight:800;cursor:pointer;z-index:2}
+.example-play[hidden]{display:none}
+.example-reel video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:22px;border:5px solid #160a10;background:#160a10;box-shadow:var(--shadow)}
+.example-reel figcaption{margin-top:10px;text-align:center}
+.example-reel b{display:block;font-family:Marcellus,Georgia,serif;font-size:1.05rem}
+.example-reel span{color:var(--muted);font-size:.86rem}
+@media(max-width:1000px){.examples-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.examples-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;-webkit-overflow-scrolling:touch}.example-reel{flex:0 0 68vw;scroll-snap-align:center}}
 </style>
 </head>
 <body>
@@ -369,7 +381,7 @@ img{max-width:100%}
   <div class="wrap nav-in">
     <a class="brand" href="#top"><b>VelvetPulse<wbr>Entertainment</b><span>Creator Services</span></a>
     <div class="nav-links">
-      <a href="#audit">Free audit</a><a href="#sample">Sample</a><a href="#packs">Packs</a><a href="#process">Process</a><a href="#faq">FAQ</a>
+      <a href="#audit">Free audit</a><a href="#examples">Examples</a><a href="#sample">Sample</a><a href="#packs">Packs</a><a href="#process">Process</a><a href="#faq">FAQ</a>
       <a class="btn gold" href="#start">Start a pack</a>
     </div>
   </div>
@@ -454,6 +466,45 @@ img{max-width:100%}
       <button class="btn ghost" type="button" id="copy-contact-btn-3">Copy our email</button>
     </div>
     <p class="copy-msg" id="copy-msg-audit" role="status"></p>
+  </div>
+</section>
+
+
+<section id="examples" aria-labelledby="examples-h" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Actual example reels · Press play</span>
+      <h2 id="examples-h">Watch real example reels, not just mockups.</h2>
+      <p>These five previews were made for this page from licensed stock footage with original music baked in, so you can hear the pacing. They are <b>examples, not client work and not results</b> — no fake claims. Your pack is cut for your brand, your niche and your city, with a hook, on-screen caption and call to action in every reel. Sound on.</p>
+    </div>
+    <div class="examples-grid">
+      <figure class="example-reel">
+        <video controls playsinline loop preload="none" data-b64-video="assets/examples/example-tattoo.mp4.b64" data-b64-poster="assets/examples/example-tattoo.jpg.b64" aria-label="Example Tattoo studio reel preview"></video>
+        <button class="example-play" type="button" aria-label="Play example Tattoo studio reel">▶ Play example</button>
+        <figcaption><b>Tattoo studio</b><span>Hook + booking call to action · Example</span></figcaption>
+      </figure>
+      <figure class="example-reel">
+        <video controls playsinline loop preload="none" data-b64-video="assets/examples/example-detailing.mp4.b64" data-b64-poster="assets/examples/example-detailing.jpg.b64" aria-label="Example Auto detailing reel preview"></video>
+        <button class="example-play" type="button" aria-label="Play example Auto detailing reel">▶ Play example</button>
+        <figcaption><b>Auto detailing</b><span>Mirror-finish reveal · Example</span></figcaption>
+      </figure>
+      <figure class="example-reel">
+        <video controls playsinline loop preload="none" data-b64-video="assets/examples/example-salon.mp4.b64" data-b64-poster="assets/examples/example-salon.jpg.b64" aria-label="Example Salon / barber reel preview"></video>
+        <button class="example-play" type="button" aria-label="Play example Salon / barber reel">▶ Play example</button>
+        <figcaption><b>Salon / barber</b><span>Fresh-cut confidence · Example</span></figcaption>
+      </figure>
+      <figure class="example-reel">
+        <video controls playsinline loop preload="none" data-b64-video="assets/examples/example-realtor.mp4.b64" data-b64-poster="assets/examples/example-realtor.jpg.b64" aria-label="Example Real estate reel preview"></video>
+        <button class="example-play" type="button" aria-label="Play example Real estate reel">▶ Play example</button>
+        <figcaption><b>Real estate</b><span>Listing tour teaser · Example</span></figcaption>
+      </figure>
+      <figure class="example-reel">
+        <video controls playsinline loop preload="none" data-b64-video="assets/examples/example-contractor.mp4.b64" data-b64-poster="assets/examples/example-contractor.jpg.b64" aria-label="Example Contractor reel preview"></video>
+        <button class="example-play" type="button" aria-label="Play example Contractor reel">▶ Play example</button>
+        <figcaption><b>Contractor</b><span>Before-to-finished story · Example</span></figcaption>
+      </figure>
+    </div>
+    <p class="proof-note">Swipe on mobile. Each example is 9 seconds, vertical 9:16, ready-to-post format — the same shape as the reels in the $99 and $179 packs.</p>
   </div>
 </section>
 
@@ -938,6 +989,18 @@ img{max-width:100%}
 })();
 </script>
 <script>
+document.querySelectorAll('video[data-b64-video]').forEach(function(v){
+  fetch(v.dataset.b64Poster).then(function(r){return r.text()}).then(function(t){v.poster='data:image/jpeg;base64,'+t.trim()}).catch(function(){});
+  var btn=v.parentElement.querySelector('.example-play');
+  function load(){ if(v.dataset.loaded) return Promise.resolve(); btn.textContent='Loading…';
+    return fetch(v.dataset.b64Video).then(function(r){return r.text()}).then(function(t){
+      var bin=atob(t.trim()), bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      v.src=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'})); v.dataset.loaded='1'; btn.hidden=true;
+    }).catch(function(){btn.textContent='▶ Play example';}); }
+  btn.addEventListener('click',function(){load().then(function(){v.play()})});
+  v.addEventListener('play',function(){ if(!v.dataset.loaded){v.pause(); load().then(function(){v.play()});} });
+});
 document.querySelectorAll('img[data-b64-src]').forEach(function(img){fetch(img.dataset.b64Src).then(function(r){return r.text()}).then(function(t){img.src='data:image/jpeg;base64,'+t.trim()}).catch(function(){})});
 </script>
 </body>
