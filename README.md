@@ -1,12 +1,17 @@
 # VelvetPulseEntertainment Creator Services
-Ready-to-post vertical reel packages: 7 for $99, 14 for $179, with a free written
-5-point profile audit as the no-obligation first step.
+Ready-to-post vertical reel packages: 7 for $99, 14 for $179, plus done-for-you
+website builds (Launch $750 / Business $1,995 / Premium Business System $4,995),
+with a free written 5-point profile audit as the no-obligation first step.
 Public site: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/
 
 ## Shareable deep links (preselect the intake)
 - Free audit: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/?pack=audit#start
 - Starter $99: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/?pack=starter#start
 - Momentum $179: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/?pack=momentum#start
+- Launch Site $750: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/?pack=website-launch#start
+- Business Site $1,995: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/?pack=website-business#start
+- Premium Business System $4,995: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/?pack=website-system#start
+- Website tiers section: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/#websites
 
 ## Rules that do not move
 - 50% deposit only after the written scope is agreed by email or text; private
@@ -14,6 +19,15 @@ Public site: https://deepcurrentaiofficial-coder.github.io/creator-services-stud
 - No personal messaging number on the page; no private-proof brand mention.
 - Reels delivered silent; client adds a trending song in-app. 2–3 days after
   completed intake + deposit. No views/followers/sales guarantees.
+- Websites (added Dec 21, 2026, Don-approved): Launch $750 one page / 5–7
+  business days / 1 revision; Business $1,995 up to 5 pages / 10–14 business
+  days / 2 revisions; Premium Business System $4,995 up to 10 pages / 3–4
+  weeks / 3 revisions. 50% deposit only after written scope, balance on
+  delivery. Domain/hosting/paid tools in client's name at cost; stores,
+  memberships and custom software quoted separately; maintenance only if
+  agreed in writing, never auto-billed; no rankings/leads/sales guarantees.
+  Proof links are our own properties (this page, Deep Current for Business,
+  Velvet Pulse), labelled as such — never presented as client work/results.
 
 ## Sample proof (no fake social proof)
 - Interactive animated sample reel mock (Salon / Realtor / Creator), clearly

@@ -1,25 +1,31 @@
 # VelvetPulseEntertainment Creator Services
 
-Last updated: 2026-12-18
+Last updated: 2026-12-21
 
-> Ready-to-post short-form reels for creators and small businesses, made from your existing footage and photos. Two packs: Reel Starter, 7 reels for $99, and Momentum, 14 reels for $179. Start with a free 5-point profile audit — no obligation. No follower, sales, or virality results are guaranteed.
+> Ready-to-post short-form reels and done-for-you website builds for creators and small businesses. Reel packs: Starter, 7 reels for $99, and Momentum, 14 reels for $179. Website builds: Launch Site $750 (one page), Business Site $1,995 (up to 5 pages), Premium Business System $4,995 (up to 10 pages). Start with a free 5-point profile audit — no obligation. No follower, ranking, lead, or sales results are guaranteed.
 
 Site: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/
+Websites: https://deepcurrentaiofficial-coder.github.io/creator-services-studio/#websites
 
 ## Offers
 
 - Free 5-point profile audit: a short, specific review of your profile, hooks, captions, posting rhythm, and call to action, delivered by email or text. Request it from the site or by emailing deepcurrentaiofficial@gmail.com with your business/page name, handle, niche, and city.
 - Reel Starter ($99): 7 ready-to-post reels with captions and hooks.
 - Momentum ($179): 14 ready-to-post reels with captions and hooks.
+- Launch Site ($750): one-page website, up to 5 sections, mobile-first, click-to-call/email/booking links, copy polish, 1 revision round, 5–7 business days after content and deposit.
+- Business Site ($1,995): up to 5 pages, lead-intake form, booking/maps/social links, copy polish, 2 revision rounds, 10–14 business days after content and deposit.
+- Premium Business System ($4,995): up to 10 pages, offer/landing pages, structured lead intake, design system, launch QA and handoff walkthrough, 3 revision rounds, 3–4 weeks after content and deposit.
 
 ## How it works
 
-1. Send your existing clips/photos and your goal.
-2. Scope is agreed in writing before any payment; a 50% deposit is taken privately by Stripe payment link only after that written scope.
-3. Finished reels are delivered ready to post, with the song added in-app by you so licensing stays clean.
+1. Send the two-minute intake from the site (reels or website tier).
+2. Scope is agreed in writing before any payment; a 50% deposit is taken privately by Stripe payment link only after that written scope. Balance on delivery.
+3. Reels are delivered ready to post, with the song added in-app by you so licensing stays clean. Websites are delivered launched, with handoff notes.
 
 ## Facts for summaries
 
-- Prices are $99 for 7 reels and $179 for 14 reels; the 5-point audit is free.
+- Reel prices are $99 for 7 and $179 for 14; website builds are $750 / $1,995 / $4,995; the 5-point audit is free.
 - Payment is never taken before written scope is agreed.
-- No results are guaranteed; this is a production service, not paid promotion.
+- Domain, hosting and paid tools stay in the client's name at cost. Online stores, memberships and custom software are quoted separately.
+- Website examples shown on the site are the studio's own properties, labelled as such — not client work or results.
+- No results are guaranteed; this is a production and build service, not paid promotion.
