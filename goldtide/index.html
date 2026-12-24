@@ -1,0 +1,225 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Goldtide — Know what's left</title>
+<meta name="description" content="Goldtide is a free, private money tracker for paychecks, bills, spending and savings goals. No account. Your data stays on your phone.">
+<meta name="theme-color" content="#07110d"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#07110d;--panel:#0d1d16;--panel2:#12271d;--line:#1e3a2c;--txt:#f3efe4;--mut:#9db3a6;--gold:#e8c268;--em:#2fbf8f;--red:#ff7a6b;--amber:#ffb454}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#17402e,transparent),var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:96px}
+.wrap{max-width:760px;margin:auto;padding:18px 16px}header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:.14em;font-size:20px}.logo b{color:var(--gold)}.tag{color:var(--mut);font-size:13px}
+.hero{margin:18px 0;background:linear-gradient(150deg,#123527,#0a1a12);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 20px 50px #0008}
+.hero small{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:700}.big{font-size:56px;font-weight:900;line-height:1.05;margin:6px 0}.big.neg{color:var(--red)}
+.math{color:var(--mut);font-size:14px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0}.card h2{margin:0 0 10px;font-size:17px}
+.stat{font-size:26px;font-weight:800}.mut{color:var(--mut);font-size:13px}.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #ffffff12}.row:last-child{border:0}
+.amt{font-weight:800;white-space:nowrap}.in{color:var(--em)}.out{color:var(--red)}.due{color:var(--amber)}.over{color:var(--red);font-weight:800}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:750;background:var(--panel2);color:var(--txt);border:1px solid var(--line);min-height:44px}
+button.primary{background:linear-gradient(135deg,var(--gold),#c99b3f);color:#1a1405;border:0}button.ghost{padding:7px 10px;min-height:36px;font-size:13px}
+input,select{width:100%;background:#08150f;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px}
+label{font-size:13px;color:var(--mut);display:block;margin:12px 0 5px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip.on{background:var(--gold);color:#1a1405}
+.bar{height:10px;background:#ffffff14;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--em),var(--gold))}
+nav{position:fixed;left:0;right:0;bottom:0;background:#08150fee;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--mut);font-size:12px;padding:8px 6px}nav button.on{color:var(--gold)}
+.fab{position:fixed;right:18px;bottom:92px;width:64px;height:64px;border-radius:50%;font-size:32px;background:linear-gradient(135deg,var(--gold),#c99b3f);color:#1a1405;box-shadow:0 12px 30px #000a;z-index:6}
+dialog{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:22px;width:min(94vw,520px);padding:20px}dialog::backdrop{background:#000a}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.seg button.on{background:var(--gold);color:#1a1405}
+.empty{color:var(--mut);text-align:center;padding:18px 6px}.banner{background:#3a2c08;border:1px solid var(--gold);padding:12px;border-radius:14px;margin:12px 0}
+.hidden{display:none!important}.chartrow{display:grid;grid-template-columns:110px 1fr 76px;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}@media(max-width:480px){.big{font-size:46px}.grid{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+<header><div><div class="logo">GOLD<b>TIDE</b></div><div class="tag">Know what's left. Before you spend it.</div></div><button class="ghost" onclick="show('premium')">Premium</button></header>
+<div id="demoBanner" class="banner hidden">Demo Premium is on — test only, no payment taken. <button class="ghost" onclick="endDemo()">End demo</button></div>
+
+<main id="view-today">
+<section class="hero"><small>Safe to spend right now</small><div class="big" id="safe">$0.00</div><div class="math" id="math"></div></section>
+<div class="grid"><div class="card"><div class="mut">Balance now</div><div class="stat" id="bal">$0</div><div class="mut" id="balSub"></div></div>
+<div class="card"><div class="mut">Bills before payday</div><div class="stat" id="billSum">$0</div><div class="mut" id="paydaySub"></div></div></div>
+<section class="card"><h2>Due soon</h2><div id="dueSoon"></div></section>
+<section class="card"><h2>Savings goals</h2><div id="goalsHome"></div><button onclick="openGoal()">+ New goal</button></section>
+<section class="card"><h2>Recent</h2><div id="recent"></div></section>
+</main>
+
+<main id="view-activity" class="hidden"><section class="card"><h2>Activity</h2>
+<input id="search" placeholder="Search notes or categories" oninput="render()" aria-label="Search activity"><div id="activity"></div></section>
+<section class="card"><h2>Where it went this month</h2><div id="catChart"></div></section>
+<section class="card"><h2>Last 6 months</h2><div id="monthChart"></div></section></main>
+
+<main id="view-bills" class="hidden"><section class="card"><h2>Bills</h2><div id="bills"></div><button class="primary" onclick="openBill()">+ Add a bill</button></section>
+<section class="card"><h2>Category budgets</h2><div id="budgets"></div><button onclick="openBudget()">+ Set a budget</button></section></main>
+
+<main id="view-more" class="hidden">
+<section class="card"><h2>Your setup</h2>
+<label>Starting balance (what you had when you started tracking)</label><input id="startBal" type="number" step="0.01" inputmode="decimal">
+<label>Next payday</label><input id="nextPay" type="date">
+<p><button class="primary" onclick="saveSetup()">Save setup</button></p>
+<p class="mut">No account. No bank login. Everything you enter stays in this browser on this device. Goldtide never moves your money — it just does the math honestly.</p></section>
+<section class="card"><h2>Your data</h2><div class="chips">
+<button onclick="exportJSON()">Export backup (JSON)</button><button onclick="exportCSV()">Export CSV</button>
+<label style="margin:0"><span class="mut">Import backup</span><input type="file" accept=".json" onchange="importJSON(this)"></label>
+<button onclick="wipe()">Delete all data</button></div></section>
+<section class="card"><h2>Try it with example data</h2><p class="mut">Clearly labeled examples so you can see how it feels. Remove them in one tap — they never mix with your real numbers after that.</p>
+<div class="chips"><button onclick="seed()">Load examples</button><button onclick="unseed()">Remove examples</button></div></section>
+</main>
+
+<main id="view-premium" class="hidden"><section class="card"><h2>Goldtide Premium — planned</h2>
+<p class="mut">Premium is not buyable yet. Planned price: <b>$4.99/month</b> or <b>$49.99/year</b>. Free stays genuinely useful: unlimited transactions, 3 bills, 1 savings goal, 3 category budgets, current-month chart.</p>
+<p>Planned Premium: unlimited bills, goals and budgets, 6-month charts, CSV export, bill reminders.</p>
+<button class="primary" onclick="startDemo()">Try Premium demo — free test</button>
+<p class="mut">Demo — no payment taken, no card asked. It unlocks Premium locally in this browser only.</p></section></main>
+</div>
+
+<button class="fab" aria-label="Add money in or out" onclick="openTx()">+</button>
+<nav aria-label="Main">
+<button data-v="today" class="on" onclick="show('today')">Today</button>
+<button data-v="activity" onclick="show('activity')">Activity</button>
+<button data-v="bills" onclick="show('bills')">Bills</button>
+<button data-v="more" onclick="show('more')">More</button></nav>
+
+<dialog id="txDlg"><h2 id="txTitle">Add</h2>
+<div class="seg"><button id="segOut" onclick="setKind('expense')">Spent</button><button id="segIn" onclick="setKind('income')">Got paid</button><button id="segBill" onclick="closeDlg('txDlg');openBill()">Bill</button></div>
+<label>Amount</label><input id="txAmt" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0.00">
+<label>What was it?</label><input id="txNote" placeholder="Groceries, paycheck, gas…">
+<label>Category</label><div class="chips" id="catChips"></div>
+<label>Date</label><input id="txDate" type="date">
+<p class="chips"><button class="primary" onclick="saveTx()">Save</button><button onclick="closeDlg('txDlg')">Cancel</button></p></dialog>
+
+<dialog id="billDlg"><h2>Add a bill</h2>
+<label>Bill name</label><input id="billName" placeholder="Phone, rent, car insurance…">
+<label>Amount</label><input id="billAmt" type="number" step="0.01" min="0" inputmode="decimal">
+<label>Due date</label><input id="billDue" type="date">
+<label><input id="billAuto" type="checkbox" style="width:auto;min-height:auto"> Autopay is on</label>
+<p class="chips"><button class="primary" onclick="saveBill()">Save bill</button><button onclick="closeDlg('billDlg')">Cancel</button></p></dialog>
+
+<dialog id="goalDlg"><h2>New savings goal</h2>
+<label>Goal name</label><input id="goalName" placeholder="Motorcycle, emergency fund, room deposit…">
+<label>Target amount</label><input id="goalTarget" type="number" step="0.01" min="0" inputmode="decimal">
+<label>Already saved</label><input id="goalSaved" type="number" step="0.01" min="0" inputmode="decimal" value="0">
+<p class="chips"><button class="primary" onclick="saveGoal()">Save goal</button><button onclick="closeDlg('goalDlg')">Cancel</button></p></dialog>
+
+<dialog id="budgetDlg"><h2>Category budget</h2>
+<label>Category</label><select id="budgetCat"></select>
+<label>Monthly limit</label><input id="budgetAmt" type="number" step="0.01" min="0" inputmode="decimal">
+<p class="chips"><button class="primary" onclick="saveBudget()">Save budget</button><button onclick="closeDlg('budgetDlg')">Cancel</button></p></dialog>
+
+<div id="toast" aria-live="polite" class="mut" style="text-align:center;padding:10px"></div>
+<script>
+const $=id=>document.getElementById(id), KEY='goldtide-v1';
+const CATS=['Food','Transport','Bills','Phone','Fun','Health','Shopping','Paycheck','Other'];
+let S=load(), kind='expense', cat='Food';
+function blank(){return{start:0,nextPay:'',tx:[],bills:[],goals:[],budgets:{},demo:false}}
+function load(){try{return Object.assign(blank(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(S));render()}
+function money(n){return (n<0?'-$':'$')+Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}
+function today(){return new Date().toISOString().slice(0,10)}
+function toast(m){$('toast').textContent=m}
+function show(v){['today','activity','bills','more','premium'].forEach(x=>$('view-'+x).classList.toggle('hidden',x!==v));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+function closeDlg(id){$(id).close()}
+function premium(){return S.demo}
+function gate(n,limit,label){if(premium()||n<limit)return true;toast('Free includes '+limit+' '+label+'. Premium is planned — try the free demo in Premium.');show('premium');return false}
+/* math */
+function balance(){return S.start+S.tx.reduce((a,t)=>a+(t.kind==='income'?t.amt:-t.amt),0)}
+function horizon(){return S.nextPay||new Date(Date.now()+14*864e5).toISOString().slice(0,10)}
+function billsBeforePayday(){return S.bills.filter(b=>b.due<=horizon())}
+function goalSaved(){return S.goals.reduce((a,g)=>a+g.saved,0)}
+function safe(){return balance()-billsBeforePayday().reduce((a,b)=>a+b.amt,0)-goalSaved()}
+/* entry */
+function openTx(){$('txDate').value=today();setKind('expense');drawCats();$('txDlg').showModal();setTimeout(()=>$('txAmt').focus(),50)}
+function setKind(k){kind=k;$('segOut').classList.toggle('on',k==='expense');$('segIn').classList.toggle('on',k==='income');
+ $('txTitle').textContent=k==='income'?'Money in':'Money out';if(k==='income')cat='Paycheck';drawCats()}
+function drawCats(){$('catChips').innerHTML=CATS.map(c=>`<button class="chip ${c===cat?'on':''}" onclick="cat='${c}';drawCats()">${c}</button>`).join('')}
+function saveTx(){const amt=parseFloat($('txAmt').value);if(!(amt>0))return toast('Enter an amount first.');
+ S.tx.unshift({id:Date.now(),kind,amt,note:$('txNote').value.trim()||cat,cat,date:$('txDate').value||today()});
+ $('txAmt').value='';$('txNote').value='';closeDlg('txDlg');save();toast(kind==='income'?'Paycheck logged.':'Logged.')}
+function delTx(id){S.tx=S.tx.filter(t=>t.id!==id);save()}
+function openBill(){if(!gate(S.bills.length,3,'bills'))return;$('billDue').value=today();$('billDlg').showModal()}
+function saveBill(){const amt=parseFloat($('billAmt').value),name=$('billName').value.trim();
+ if(!name||!(amt>0)||!$('billDue').value)return toast('Bill needs a name, amount and due date.');
+ S.bills.push({id:Date.now(),name,amt,due:$('billDue').value,auto:$('billAuto').checked});
+ S.bills.sort((a,b)=>a.due.localeCompare(b.due));closeDlg('billDlg');save();toast('Bill added.')}
+function payBill(id){const b=S.bills.find(x=>x.id===id);if(!b)return;
+ S.tx.unshift({id:Date.now(),kind:'expense',amt:b.amt,note:b.name+' (bill paid)',cat:'Bills',date:today()});
+ const d=new Date(b.due+'T12:00');d.setMonth(d.getMonth()+1);b.due=d.toISOString().slice(0,10);
+ S.bills.sort((a,b2)=>a.due.localeCompare(b2.due));save();toast(b.name+' marked paid. Next due '+b.due+'.')}
+function delBill(id){S.bills=S.bills.filter(b=>b.id!==id);save()}
+function openGoal(){if(!gate(S.goals.length,1,'savings goal'))return;$('goalDlg').showModal()}
+function saveGoal(){const target=parseFloat($('goalTarget').value),name=$('goalName').value.trim();
+ if(!name||!(target>0))return toast('Goal needs a name and target.');
+ S.goals.push({id:Date.now(),name,target,saved:Math.max(0,parseFloat($('goalSaved').value)||0)});
+ closeDlg('goalDlg');save();toast('Goal set.')}
+function addGoal(id){const g=S.goals.find(x=>x.id===id);const v=parseFloat(prompt('Add how much to "'+g.name+'"?'));if(v>0){g.saved+=v;save()}}
+function delGoal(id){S.goals=S.goals.filter(g=>g.id!==id);save()}
+function openBudget(){if(!gate(Object.keys(S.budgets).length,3,'category budgets'))return;
+ $('budgetCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('budgetDlg').showModal()}
+function saveBudget(){const amt=parseFloat($('budgetAmt').value);if(!(amt>0))return toast('Enter a limit.');
+ S.budgets[$('budgetCat').value]=amt;closeDlg('budgetDlg');save()}
+function saveSetup(){S.start=parseFloat($('startBal').value)||0;S.nextPay=$('nextPay').value;save();toast('Setup saved.')}
+function startDemo(){S.demo=true;save();show('today');toast('Demo Premium on — test only.')}
+function endDemo(){S.demo=false;save();toast('Demo ended. Your data is intact.')}
+/* data */
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
+function exportJSON(){dl('goldtide-backup.json',JSON.stringify(S,null,2),'application/json')}
+function exportCSV(){if(!premium()){toast('CSV export is planned Premium — try the free demo.');return show('premium')}
+ dl('goldtide.csv','date,kind,amount,category,note\n'+S.tx.map(t=>[t.date,t.kind,t.amt,t.cat,JSON.stringify(t.note)].join(',')).join('\n'),'text/csv')}
+function importJSON(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);
+ if(!Array.isArray(d.tx))throw 0;if(confirm('Replace current data with this backup?')){S=Object.assign(blank(),d);save();toast('Backup restored.')}}catch(e){toast('That file is not a Goldtide backup.')}})}
+function wipe(){if(confirm('Delete ALL Goldtide data on this device?')){S=blank();save();toast('All data deleted.')}}
+function seed(){unseed(true);const t=today(),d=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10);
+ S.tx.unshift({id:1,kind:'income',amt:660,note:'EXAMPLE paycheck',cat:'Paycheck',date:t,ex:1},
+ {id:2,kind:'expense',amt:42.18,note:'EXAMPLE groceries',cat:'Food',date:t,ex:1});
+ S.bills.push({id:3,name:'EXAMPLE phone bill',amt:107,due:d(3),auto:true,ex:1});
+ S.goals.push({id:4,name:'EXAMPLE motorcycle fund',target:5000,saved:250,ex:1});save();toast('Examples loaded — labeled EXAMPLE.')}
+function unseed(quiet){S.tx=S.tx.filter(t=>!t.ex);S.bills=S.bills.filter(b=>!b.ex);S.goals=S.goals.filter(g=>!g.ex);
+ if(!quiet){save();toast('Examples removed.')}}
+/* render */
+function txRow(t){return `<div class="row"><div><b>${esc(t.note)}</b><div class="mut">${t.date} · ${t.cat}</div></div>
+ <div style="text-align:right"><div class="amt ${t.kind==='income'?'in':'out'}">${t.kind==='income'?'+':'−'}${money(t.amt)}</div>
+ <button class="ghost" onclick="delTx(${t.id})">Delete</button></div></div>`}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function billRow(b){const days=Math.round((new Date(b.due)-new Date(today()))/864e5);
+ const when=days<0?`<span class="over">Overdue ${-days}d</span>`:days===0?'<span class="due">Due today</span>':`Due in ${days}d · ${b.due}`;
+ return `<div class="row"><div><b>${esc(b.name)}</b><div class="mut">${when}${b.auto?' · autopay':''}</div></div>
+ <div style="text-align:right"><div class="amt">${money(b.amt)}</div>
+ <button class="ghost" onclick="payBill(${b.id})">Mark paid</button> <button class="ghost" onclick="delBill(${b.id})">Delete</button></div></div>`}
+function goalRow(g){const pct=Math.min(100,g.target?g.saved/g.target*100:0);
+ return `<div style="margin:12px 0"><div class="row" style="border:0;padding:4px 0"><b>${esc(g.name)}</b><span class="amt">${money(g.saved)} / ${money(g.target)}</span></div>
+ <div class="bar"><i style="width:${pct}%"></i></div><div class="mut">${pct.toFixed(0)}% there${g.saved>=g.target?' — goal reached 🎉':''}</div>
+ <button class="ghost" onclick="addGoal(${g.id})">+ Add money</button> <button class="ghost" onclick="delGoal(${g.id})">Delete</button></div>`}
+function render(){
+ const b=balance(),bb=billsBeforePayday(),bs=bb.reduce((a,x)=>a+x.amt,0),gs=goalSaved(),sf=safe();
+ $('safe').textContent=money(sf);$('safe').classList.toggle('neg',sf<0);
+ $('math').textContent=`Balance ${money(b)} − bills before payday ${money(bs)} − saved in goals ${money(gs)} = ${money(sf)} truly yours to spend.`;
+ $('bal').textContent=money(b);$('balSub').textContent='Starting '+money(S.start)+' + in − out';
+ $('billSum').textContent=money(bs);
+ $('paydaySub').textContent=S.nextPay?('Next payday '+S.nextPay):'Set your next payday in More (using next 14 days)';
+ $('demoBanner').classList.toggle('hidden',!S.demo);
+ const due=S.bills.filter(x=>(new Date(x.due)-new Date(today()))/864e5<=7);
+ $('dueSoon').innerHTML=due.length?due.map(billRow).join(''):'<div class="empty">Nothing due in the next 7 days. Add a bill so it never surprises you.</div>';
+ $('bills').innerHTML=S.bills.length?S.bills.map(billRow).join(''):'<div class="empty">No bills yet.</div>';
+ $('goalsHome').innerHTML=S.goals.length?S.goals.map(goalRow).join(''):'<div class="empty">No goal yet. One goal. Name it, fund it.</div>';
+ $('recent').innerHTML=S.tx.length?S.tx.slice(0,5).map(txRow).join(''):'<div class="empty">No transactions yet — tap + and log your first one. It takes seconds.</div>';
+ const q=($('search').value||'').toLowerCase();
+ const list=S.tx.filter(t=>!q||(t.note+' '+t.cat).toLowerCase().includes(q));
+ $('activity').innerHTML=list.length?list.map(txRow).join(''):'<div class="empty">Nothing matches.</div>';
+ const ym=today().slice(0,7),byCat={};
+ S.tx.filter(t=>t.kind==='expense'&&t.date.startsWith(ym)).forEach(t=>byCat[t.cat]=(byCat[t.cat]||0)+t.amt);
+ const cats=Object.entries(byCat).sort((a,b2)=>b2[1]-a[1]),mx=cats.length?cats[0][1]:1;
+ $('catChart').innerHTML=cats.length?cats.map(([c,v])=>`<div class="chartrow"><span>${c}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span>${money(v)}</span></div>`).join('')
+  :'<div class="empty">No spending logged this month yet.</div>';
+ if(premium()){const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);
+   const k=d.toISOString().slice(0,7);months.push([k,S.tx.filter(t=>t.kind==='expense'&&t.date.startsWith(k)).reduce((a,t)=>a+t.amt,0)])}
+  const mm=Math.max(1,...months.map(m=>m[1]));
+  $('monthChart').innerHTML=months.map(([k,v])=>`<div class="chartrow"><span>${k}</span><div class="bar"><i style="width:${v/mm*100}%"></i></div><span>${money(v)}</span></div>`).join('')}
+ else $('monthChart').innerHTML='<div class="empty">6-month chart is planned Premium. <button class="ghost" onclick="show(\'premium\')">Try the free demo</button></div>';
+ const bl=Object.entries(S.budgets);
+ $('budgets').innerHTML=bl.length?bl.map(([c,lim])=>{const spent=byCat[c]||0,pct=Math.min(100,spent/lim*100);
+  return `<div style="margin:10px 0"><div class="row" style="border:0;padding:4px 0"><b>${c}</b><span>${money(spent)} / ${money(lim)}</span></div>
+  <div class="bar"><i style="width:${pct}%;${spent>lim?'background:var(--red)':spent>lim*.8?'background:var(--amber)':''}"></i></div>
+  <div class="mut">${spent>lim?'Over by '+money(spent-lim):money(lim-spent)+' left this month'}</div></div>`}).join('')
+  :'<div class="empty">No budgets yet. Cap the category that eats your paycheck.</div>';
+ $('startBal').value=S.start;$('nextPay').value=S.nextPay;
+}
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
